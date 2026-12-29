@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MINEBLOCK</title>
+<style>
+:root{color-scheme:dark;--bg:#17251b;--panel:#263b2b;--accent:#7bd35b}*{box-sizing:border-box}body{margin:0;background:linear-gradient(#17251b,#101810);color:#f2f5ed;font:16px system-ui;text-align:center}header{padding:22px 12px 8px}h1{margin:0;font-size:clamp(32px,8vw,54px);letter-spacing:3px;color:#8fe36b;text-shadow:3px 3px #34532b}.sub{color:#c2d0bc;margin:4px 0 18px}.menu{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;padding:0 12px 14px}.menu button,.tools button{background:#345638;border:2px solid #628c57;color:white;border-radius:10px;padding:11px 16px;font-weight:700;font-size:15px}.menu button.active{background:#79bd55;color:#14200f;border-color:#b5ed8d}.info{margin:0 auto 12px;max-width:700px;padding:0 12px;color:#d5e2ce}.game{margin:0 auto 12px;width:min(94vw,700px);background:#293c2b;border:3px solid #58754c;border-radius:12px;padding:10px}.world{display:grid;grid-template-columns:repeat(12,1fr);gap:2px;touch-action:manipulation}.cell{aspect-ratio:1;border:0;border-radius:2px;background:#6b9d49;font-size:clamp(13px,3vw,24px);padding:0}.cell.air{background:#9ac9e8}.cell.grass{background:#57963e}.cell.dirt{background:#95633b}.cell.stone{background:#858b8b}.cell.wood{background:#a87942}.cell.leaf{background:#397b42}.tools{display:flex;justify-content:center;gap:7px;flex-wrap:wrap;margin:12px auto}.tools button.selected{outline:3px solid #d9f5a9;background:#6a9e4d;color:#101a0d}.hint{font-size:13px;color:#c5d2bf;padding:4px 10px 14px}footer{font-size:12px;color:#94a58d;padding:4px 10px 20px}
+</style></head>
+<body><header><h1>MINEBLOCK</h1><div class="sub">Construa, quebre e explore.</div></header>
+<nav class="menu"><button id="original" class="active" onclick="setMode('original')">Original</button><button id="light" onclick="setMode('light')">Light · Ultra leve</button></nav>
+<p class="info" id="modeInfo">Versão Original: mundo com mais detalhes.</p>
+<main class="game"><div class="world" id="world" aria-label="Mundo de blocos"></div><div class="tools" id="tools"></div></main>
+<div class="hint">Escolha um bloco e toque no mundo para colocar. Toque novamente para quebrar.</div>
+<footer>MINEBLOCK · Protótipo HTML offline</footer>
+<script>
+const types=['grass','dirt','stone','wood','leaf'];let selected='grass',mode='original',world=[];const worldEl=document.getElementById('world'),toolsEl=document.getElementById('tools');
+function makeWorld(){world=[];for(let y=0;y<8;y++)for(let x=0;x<12;x++){let t=y<4?'air':y===4?'grass':y<7?'dirt':'stone';if(mode==='original'&&y===3&&x===3)t='leaf';world.push(t)}render()}
+function render(){worldEl.innerHTML='';world.forEach((t,i)=>{let b=document.createElement('button');b.className='cell '+t;b.textContent=t==='air'?'':t==='grass'?'🌱':t==='dirt'?'🟫':t==='stone'?'🪨':t==='wood'?'🪵':'🌿';b.title=t;b.onclick=()=>{world[i]=world[i]==='air'?selected:'air';render()};worldEl.appendChild(b)});toolsEl.innerHTML='';types.forEach(t=>{let b=document.createElement('button');b.textContent=({grass:'Grama',dirt:'Terra',stone:'Pedra',wood:'Madeira',leaf:'Folha'})[t];b.className=selected===t?'selected':'';b.onclick=()=>{selected=t;renderTools()};toolsEl.appendChild(b)})}
+function renderTools(){[...toolsEl.children].forEach((b,i)=>b.classList.toggle('selected',types[i]===selected))}
+function setMode(m){mode=m;document.getElementById('original').classList.toggle('active',m==='original');document.getElementById('light').classList.toggle('active',m==='light');document.getElementById('modeInfo').textContent=m==='light'?'Versão Light: visual simplificado para aparelhos mais fracos.':'Versão Original: mundo com mais detalhes.';makeWorld()}
+makeWorld();
+</script></body></html>
